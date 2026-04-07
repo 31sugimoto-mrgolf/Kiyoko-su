@@ -4,13 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>🐣 ひよコース フィードバックカード</title>
-<script>
-  // html2canvas をCDNから読み込む（Mac用）。失敗してもスクショモードで動く。
-  window._h2cReady = false;
-</script>
+<script>window._h2cReady=false;</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
-        onload="window._h2cReady=true"
-        onerror="window._h2cReady=false"></script>
+        onload="window._h2cReady=true" onerror="window._h2cReady=false"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;background:#EEF4E8;color:#2D3A24;min-height:100vh}
@@ -78,25 +74,22 @@ body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;backgro
 
 /* ─ ACTIONS ─ */
 .acts{width:100%;max-width:390px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.ss-btn{width:100%;padding:13px;background:#4A6A32;color:#fff;font-size:14px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:7px}
-.ss-btn:hover{background:#3A5626}
-.dl-btn{width:100%;padding:10px;background:none;border:1.5px solid #90BE78;color:#4A6A32;font-size:13px;font-weight:600;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .15s}
-.dl-btn:hover{background:#EEF6E8}
-.dl-btn:disabled{opacity:.5;cursor:not-allowed}
+.save-btn{width:100%;padding:13px;background:#4A6A32;color:#fff;font-size:15px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.save-btn:hover{background:#3A5626}
+.save-btn:disabled{opacity:.6;cursor:not-allowed}
 .rst-btn{width:100%;padding:9px;background:none;border:1px solid #ccc;color:#999;font-size:12px;border-radius:9px;cursor:pointer;font-family:inherit}
 .rst-btn:hover{background:#f5f5f5}
 
-/* iPhone使い方バナー */
-.ios-tip{background:#EBF4DF;border:1px solid #B5D898;border-radius:10px;padding:10px 13px;font-size:12px;color:#3A5A28;line-height:1.7;margin-bottom:14px}
-.ios-tip strong{display:block;margin-bottom:3px}
-
 /* ─ SCREENSHOT OVERLAY ─ */
 #ss-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#F0F5EB;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.ss-guide{background:#3A5626;color:#fff;text-align:center;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.6;position:sticky;top:0;z-index:1}
-.ss-guide span{display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:2px}
-#ss-card-wrap{padding:12px 12px 80px;display:flex;justify-content:center}
-#ss-card-wrap #ss-card-clone{width:100%;max-width:390px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif}
-.ss-back{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(30,30,20,.78);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(6px)}
+.ss-guide{background:#3A5626;color:#fff;text-align:center;padding:14px 16px;position:sticky;top:0;z-index:1}
+#ss-guide-main{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+#ss-guide-sub{display:block;font-size:11px;font-weight:400;opacity:.75}
+#ss-wrap{padding:16px 16px 110px;display:flex;justify-content:center}
+#ss-wrap img{max-width:390px;width:100%;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.18);display:block}
+.ss-actions{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:1}
+.ss-back{background:rgba(20,30,15,.75);color:#fff;border:none;border-radius:24px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(6px)}
+.ss-dl{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:24px;padding:11px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:none;-webkit-backdrop-filter:blur(6px)}
 
 /* ─ TOAST ─ */
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(20,25,15,.88);color:#fff;padding:9px 20px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99999;white-space:nowrap}
@@ -111,13 +104,6 @@ body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;backgro
 
 <!-- ─ FORM ─ -->
 <div class="formbox">
-
-  <!-- iPhoneの場合のヒント -->
-  <div class="ios-tip" id="ios-tip" style="display:none">
-    <strong>📱 iPhone での保存方法</strong>
-    カード入力後「スクリーンショットで保存」ボタンを押すと、カードが全画面表示されます。
-    そのまま <strong>サイドボタン＋音量↑</strong> でスクリーンショットを撮り、LINEで送ってください。
-  </div>
 
   <div class="name-row">
     <div>
@@ -183,10 +169,7 @@ body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;backgro
   </div>
 
   <div class="acts">
-    <!-- ① スクリーンショットモード（iPhone・Mac共通） -->
-    <button class="ss-btn" onclick="ssMode()">📸 スクリーンショットで保存</button>
-    <!-- ② Mac用ダウンロード（html2canvas必要） -->
-    <button class="dl-btn" id="dl-btn" onclick="dlCard()">💾 画像ファイルを保存（Mac用）</button>
+    <button class="save-btn" id="save-btn" onclick="saveCard()">📷 写真・画像として保存</button>
     <button class="rst-btn" onclick="resetAll()">🔄 リセット</button>
   </div>
 </div>
@@ -196,11 +179,14 @@ body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;backgro
 <!-- ─ SCREENSHOT OVERLAY ─ -->
 <div id="ss-overlay">
   <div class="ss-guide">
-    📸 スクリーンショットを撮ってLINEで送ってください
-    <span>iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4</span>
+    <span id="ss-guide-main">⏳ 画像を生成中...</span>
+    <span id="ss-guide-sub"></span>
   </div>
-  <div id="ss-card-wrap"></div>
-  <button class="ss-back" onclick="closeSSMode()">← 編集に戻る</button>
+  <div id="ss-wrap"></div>
+  <div class="ss-actions">
+    <button class="ss-back" onclick="closeSSMode()">← 戻る</button>
+    <button class="ss-dl" id="ss-dl" onclick="dlFromOverlay()">💾 ダウンロード</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -215,8 +201,6 @@ const ST = {
 
 /* ══ INIT ══ */
 (function(){
-  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
-  if(isIOS) document.getElementById('ios-tip').style.display='block';
   renderForms();
   render();
 })();
@@ -242,7 +226,6 @@ function renderForms(){
     ST[sid].forEach((item,i)=>{
       const div=document.createElement('div');
       div.className='iblock';
-      // title row
       const tr=document.createElement('div');tr.className='irow';
       const ck=document.createElement('span');ck.className='icheck';ck.textContent='☑';
       const ti=document.createElement('input');
@@ -253,7 +236,6 @@ function renderForms(){
       db.onclick=()=>delItem(sid,i);
       tr.appendChild(ck);tr.appendChild(ti);tr.appendChild(db);
       div.appendChild(tr);
-      // desc rows
       item.descs.forEach((d,di)=>{
         const dr=document.createElement('div');dr.className='drow';
         const ar=document.createElement('span');ar.className='darr';ar.textContent='→';
@@ -292,43 +274,76 @@ function render(){
   });
 }
 
-/* ══ SCREENSHOT MODE ══ */
-function ssMode(){
+/* ══ SAVE CARD ══ */
+async function saveCard(){
   render();
+  const btn=document.getElementById('save-btn');
+  btn.disabled=true;btn.textContent='⏳ 生成中...';
+
   const overlay=document.getElementById('ss-overlay');
-  const wrap=document.getElementById('ss-card-wrap');
-  // clone card
-  const clone=document.getElementById('card').cloneNode(true);
-  clone.id='ss-card-clone';
-  clone.style.boxShadow='none';
-  clone.style.borderRadius='16px';
-  wrap.innerHTML='';
-  wrap.appendChild(clone);
+  const wrap=document.getElementById('ss-wrap');
+  const gMain=document.getElementById('ss-guide-main');
+  const gSub=document.getElementById('ss-guide-sub');
+  const dlBtn=document.getElementById('ss-dl');
+
+  gMain.textContent='⏳ 画像を生成中...';
+  gSub.textContent='';
+  dlBtn.style.display='none';
+  wrap.innerHTML='<div style="text-align:center;padding:60px 20px;color:#aaa;font-size:14px">⏳ 生成中...</div>';
   overlay.style.display='block';
   overlay.scrollTop=0;
+  btn.disabled=false;btn.textContent='📷 写真・画像として保存';
+
+  if(window._h2cReady){
+    try{
+      const cv=await html2canvas(document.getElementById('card'),{
+        scale:3,backgroundColor:'#fff',logging:false,useCORS:true
+      });
+      const url=cv.toDataURL('image/png');
+      window._lastImgUrl=url;
+
+      const img=document.createElement('img');
+      img.src=url;
+
+      wrap.innerHTML='';
+      wrap.appendChild(img);
+
+      gMain.textContent='長押し → 「写真に追加」で保存 📷';
+      gSub.textContent='iPhone: 画像を長押し ／ Mac: 右クリック → 画像を保存';
+      dlBtn.style.display='block';
+    }catch(err){
+      showClone(wrap);
+      gMain.textContent='スクリーンショットを撮ってください 📸';
+      gSub.textContent='iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4';
+      console.error(err);
+    }
+  }else{
+    showClone(wrap);
+    gMain.textContent='スクリーンショットを撮ってください 📸';
+    gSub.textContent='iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4';
+  }
 }
+
+function showClone(wrap){
+  const clone=document.getElementById('card').cloneNode(true);
+  clone.style.cssText='max-width:390px;width:100%;border-radius:16px;background:#fff;overflow:hidden';
+  wrap.innerHTML='';
+  wrap.appendChild(clone);
+}
+
 function closeSSMode(){
   document.getElementById('ss-overlay').style.display='none';
 }
 
-/* ══ MAC DOWNLOAD ══ */
-async function dlCard(){
-  if(!window._h2cReady){
-    toast('⚠️ Mac用ダウンロードはインターネット接続が必要です。スクリーンショットモードをお使いください。');
-    return;
-  }
-  const btn=document.getElementById('dl-btn');
-  btn.disabled=true;btn.textContent='⏳ 生成中…';
-  try{
-    const cv=await html2canvas(document.getElementById('card'),{scale:3,backgroundColor:'#fff',logging:false});
-    const name=document.getElementById('inp-name').value.trim()||'生徒';
-    const num=document.getElementById('inp-num').value||'?';
-    const a=document.createElement('a');
-    a.download=`${name}_ひよコース${num}回目.png`;
-    a.href=cv.toDataURL('image/png');a.click();
-    toast('✅ 保存しました！');
-  }catch(err){toast('⚠️ 生成に失敗しました');console.error(err)}
-  finally{btn.disabled=false;btn.innerHTML='💾 画像ファイルを保存（Mac用）'}
+function dlFromOverlay(){
+  if(!window._lastImgUrl)return;
+  const name=document.getElementById('inp-name').value.trim()||'生徒';
+  const num=document.getElementById('inp-num').value||'?';
+  const a=document.createElement('a');
+  a.download=`${name}_ひよコース${num}回目.png`;
+  a.href=window._lastImgUrl;
+  a.click();
+  toast('✅ ダウンロードしました');
 }
 
 /* ══ RESET ══ */
